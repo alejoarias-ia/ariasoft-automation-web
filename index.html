@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proyecto colombiano de software y automatización para pequeñas y medianas empresas. Conoce AriaSoft Food y simula un pedido.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="AriaSoft Automation">
+  <meta property="og:description" content="Automatizamos tu negocio, potenciamos tu crecimiento.">
+  <meta property="og:type" content="website">
+  <title>AriaSoft Automation | Software y automatización en Colombia</title>
+  <link id="favicon" rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="shell topbar">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt="" hidden><span>AS</span></span><span>AriaSoft <small>Automation</small></span></a>
+      <nav aria-label="Navegación principal"><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#food">AriaSoft Food</a><a href="#demo">Demostración</a><a href="#contacto">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Software y automatización · Colombia</p>
+          <h1>Tu negocio avanza. <em>Nosotros automatizamos el camino.</em></h1>
+          <p class="lead">AriaSoft Automation es un proyecto colombiano de desarrollo de software y automatización de procesos.</p>
+          <div class="actions"><a class="button primary" href="#servicios">Explorar soluciones</a><a class="button secondary" href="#demo">Probar demostración</a></div>
+        </div>
+        <figure class="diagram">
+          <figcaption>Del pedido a la entrega <span>AriaSoft Food</span></figcaption>
+          <ol>
+            <li><i aria-hidden="true"></i><div><strong>Pedido recibido</strong><span>Caja verifica el pago.</span></div></li>
+            <li><i aria-hidden="true"></i><div><strong>En preparación</strong><span>Cocina actualiza el estado.</span></div></li>
+            <li><i aria-hidden="true"></i><div><strong>Listo para entregar</strong><span>Recogida o domicilio.</span></div></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+    <section class="shell section split" id="nosotros">
+      <div><p class="eyebrow">Nosotros</p><h2>Software para el trabajo de cada día.</h2></div>
+      <p class="lead">Desarrollamos soluciones tecnológicas para pequeñas y medianas empresas. Diseñamos herramientas para registrar pedidos, coordinar equipos y consultar información de la operación en un solo lugar.</p>
+    </section>
+    <section class="muted section" id="servicios">
+      <div class="shell split">
+        <div><p class="eyebrow">Servicios</p><h2>Soluciones para tu operación.</h2></div>
+        <dl class="service-list">
+          <div><dt>Automatización de pedidos</dt><dd>Organiza la recepción, confirmación y seguimiento.</dd></div>
+          <div><dt>Bots de atención al cliente</dt><dd>Guía consultas frecuentes y solicitudes con flujos definidos.</dd></div>
+          <div><dt>Desarrollo de software personalizado</dt><dd>Crea herramientas adaptadas a las tareas de tu equipo.</dd></div>
+          <div><dt>Digitalización de procesos comerciales</dt><dd>Reúne registros y pasos del proceso en un entorno digital.</dd></div>
+          <div><dt>Paneles administrativos y estadísticas</dt><dd>Consulta estados, movimientos e indicadores de la operación.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section dark" id="food">
+      <div class="shell split">
+        <div><p class="eyebrow">Solución para restaurantes</p><h2>AriaSoft Food</h2><p class="lead">Coordina el pedido desde caja y cocina hasta la recogida o la entrega a domicilio.</p><a class="button primary" href="#demo">Probar demostración</a></div>
+        <dl class="service-list food-list">
+          <div><dt>Administración</dt><dd>Gestiona empleados, permisos y pedidos.</dd></div>
+          <div><dt>Caja y pagos</dt><dd>Consulta pedidos y verifica los pagos manualmente.</dd></div>
+          <div><dt>Cocina</dt><dd>Consulta la comanda y marca el pedido en preparación o listo.</dd></div>
+          <div><dt>Domiciliarios</dt><dd>Consulta las entregas asignadas y registra la salida y la entrega.</dd></div>
+          <div><dt>Estadísticas</dt><dd>Consulta indicadores de pedidos y ventas.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="shell section" id="demo">
+      <p class="eyebrow">Demostración interactiva</p>
+      <h2>Simula un pedido.</h2>
+      <p class="lead">Usa productos de ejemplo para probar el flujo. La simulación ocurre en tu navegador, sin pagos, mensajes ni datos personales.</p>
+      <noscript><p>Activa JavaScript para usar la demostración.</p></noscript>
+      <div class="demo-grid">
+        <form id="order-form">
+          <fieldset id="order-fields">
+            <legend>Productos</legend>
+            <div id="products"></div>
+            <label class="delivery" for="delivery">Modalidad</label>
+            <select id="delivery"><option value="pickup">Recogida</option><option value="delivery">Domicilio (+$ 5.000)</option></select>
+          </fieldset>
+          <p class="total"><span>Total simulado</span><output id="total" aria-live="polite">$ 0</output></p>
+          <button class="button primary" id="confirm" type="submit" disabled>Confirmar pedido</button>
+        </form>
+        <aside class="workflow" aria-labelledby="workflow-heading">
+          <h3 id="workflow-heading">Seguimiento</h3>
+          <p id="status" role="status">Arma tu pedido para comenzar.</p>
+          <ol id="steps"></ol>
+          <div class="actions"><button class="button primary" id="next" type="button" hidden></button><button class="button secondary" id="reset" type="button">Reiniciar demostración</button></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section muted" id="contacto">
+      <div class="shell split">
+        <div><p class="eyebrow">Contacto</p><h2>Hablemos de tu negocio.</h2><p>Colombia</p></div>
+        <dl class="service-list">
+          <div><dt>Correo empresarial</dt><dd><a id="email-link" hidden></a><span id="email-empty">Pendiente de configurar</span></dd></div>
+          <div><dt>WhatsApp empresarial</dt><dd><a id="whatsapp-link" hidden></a><span id="whatsapp-empty">Pendiente de configurar</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="shell section legal" id="legal">
+      <p class="eyebrow">Documentos legales · Borradores</p>
+      <h2>Privacidad y condiciones de uso.</h2>
+      <details id="privacidad"><summary>Política de privacidad</summary><p>Este sitio presenta el proyecto AriaSoft Automation. No ofrece cuentas ni formularios de contacto. Su código no instala cookies de seguimiento ni usa analítica. La demostración mantiene solo el estado del pedido simulado en memoria y lo descarta al reiniciar o recargar la página.</p><p>El proveedor de alojamiento puede tratar datos técnicos conforme a sus propias políticas. Si eliges contactar por correo o WhatsApp, ese servicio tratará la información que envíes y el proyecto podrá usarla para responder y dar seguimiento a tu consulta.</p></details>
+      <details id="terminos"><summary>Términos y condiciones</summary><p>El contenido es informativo. Los productos, precios y estados de la demostración son ilustrativos. Confirmar un pedido en la página no crea una compra, un cobro ni una obligación de entrega. Las condiciones de un servicio real se acuerdan por separado.</p></details>
+      <details id="eliminacion"><summary>Cómo solicitar la eliminación de datos</summary><p>Para borrar el estado simulado, pulsa «Reiniciar demostración» o recarga la página. Si compartiste información por un canal de contacto, envía una solicitud por el mismo canal o por el correo empresarial de la sección Contacto cuando esté disponible. Indica qué información quieres eliminar y cómo identificar la conversación. Evita incluir contraseñas o documentos de identidad. La solicitud se revisará teniendo en cuenta las obligaciones de conservación aplicables.</p></details>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell"><strong>AriaSoft Automation</strong><p>Automatizamos tu negocio, potenciamos tu crecimiento.</p><a href="#legal">Documentos legales</a><a href="#inicio">Volver al inicio</a></div></footer>
+</body>
+</html>
